@@ -88,7 +88,10 @@ public abstract class OrdenTextil implements Resumible {
 
     @Override
     public String obtenerResumen() {
-        return "";
+        return "Orden " + getCodigo()
+                + " - Descripcion: " + getDescripcion()
+                + " - Cantidad: " + getCantidadPrendas()
+                + " - Estado: " + getEstado();
     }
 
     public abstract double calcularValor();

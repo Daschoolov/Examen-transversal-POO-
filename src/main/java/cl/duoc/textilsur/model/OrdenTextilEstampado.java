@@ -44,6 +44,7 @@ public final class OrdenTextilEstampado extends OrdenTextil {
 
     @Override
     public String obtenerResumen() {
-        return "";
+        return "Estampado " + getCodigo() + " - " + getTamano()
+                + ", Acabado " + getAcabado();
     };
 }
