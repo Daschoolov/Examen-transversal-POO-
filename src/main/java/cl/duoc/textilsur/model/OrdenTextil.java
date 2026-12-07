@@ -1,6 +1,6 @@
 package cl.duoc.textilsur.model;
 
-public abstract class OrdenTextil {
+public abstract class OrdenTextil implements Resumible {
     private String codigo;
     private String descripcion;
     private int cantidadPrendas;
@@ -58,6 +58,10 @@ public abstract class OrdenTextil {
         this.referenciaCliente = referenciaCliente;
     }
 
+    @Override
+    public String obtenerResumen() {
+        return "";
+    }
 
-
+    public abstract double calcularValor();
 }

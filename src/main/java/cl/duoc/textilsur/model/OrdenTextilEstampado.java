@@ -33,23 +33,17 @@ public final class OrdenTextilEstampado extends OrdenTextil {
         this.acabado = acabado;
     }
 
-    private int calcularValor() {
-        int costoTamano = 0;
-        int costoAcabado = 0;
 
-        if (this.getTamano().equals("grande")) {
-            costoTamano = 3500;
-        } else if (this.getTamano().equals("pequeño")) {
-            costoTamano = 2000;
-        }
-        if (this.getAcabado().equals("mate")) {
-            costoAcabado = 0;
-        }  else if (this.getAcabado().equals("brillante")) {
-            costoAcabado = 500;
-        }
-        int costo = getCantidadPrendas() * (costoTamano + costoAcabado);
-
-        return costo;
+    @Override
+    public double calcularValor() {
+        int costoTamano = tamano.equalsIgnoreCase("grande") ? 3500 : 2000;
+        int costoAcabado =  acabado.equalsIgnoreCase("brillante") ? 500 : 0;
+        return getCantidadPrendas() * (costoTamano + costoAcabado);
     }
 
+
+    @Override
+    public String obtenerResumen() {
+        return "";
+    };
 }

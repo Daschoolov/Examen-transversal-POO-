@@ -17,6 +17,7 @@ public final class OrdenTextilBordado extends OrdenTextil {
         this.hilo = "";
     }
 
+
     public int getPuntadas() {
         return puntadas;
     }
@@ -33,5 +34,17 @@ public final class OrdenTextilBordado extends OrdenTextil {
         this.hilo = hilo;
     }
 
+
+    @Override
+    public String obtenerResumen() {
+        return "Bordado " + getCodigo() + " - " + getPuntadas()
+                + "Centenas, hilo " + getHilo();
+    }
+
+    @Override
+    public double calcularValor() {
+        int costoHilo = hilo.equals("especial") ? 150 : 50;
+        return getPuntadas() * puntadas * costoHilo;
+    }
 
 }
