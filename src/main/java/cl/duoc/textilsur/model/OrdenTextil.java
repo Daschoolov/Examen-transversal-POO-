@@ -4,8 +4,8 @@ public abstract class OrdenTextil implements Resumible {
     private String codigo;
     private String descripcion;
     private int cantidadPrendas;
-    public String estado;
-    public String referenciaCliente;
+    private String estado;
+    private String referenciaCliente;
 
     public OrdenTextil(String codigo, String descripcion, int cantidadPrendas, String estado, String referenciaCliente) {
         setCodigo(codigo);
@@ -68,7 +68,21 @@ public abstract class OrdenTextil implements Resumible {
     }
 
     public void setEstado(String estado) {
-        this.estado = estado;
+
+        if (estado == null || estado.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "La estado no puede estar vacío"
+            );}
+
+        if (estado.equals("Pendiente")
+        || estado.equals("En proceso")
+        || estado.equals("Finalizada")) {
+            this.estado = estado;
+        } else {
+            throw new IllegalArgumentException(
+                    "Estado inválido: '" + estado + "', Use 'Pendiente', 'En proceso' o  'Finalizada' "
+            );
+        }
     }
 
     public String getReferenciaCliente() {

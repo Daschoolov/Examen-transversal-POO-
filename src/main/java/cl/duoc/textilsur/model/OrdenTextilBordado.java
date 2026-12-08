@@ -23,7 +23,14 @@ public final class OrdenTextilBordado extends OrdenTextil {
     }
 
     public void setPuntadas(int puntadas) {
-        this.puntadas = puntadas;
+
+        if (puntadas < 1 || puntadas > 500) {
+            throw new IllegalArgumentException(
+                    "Las puntadas deben estar entre 1 y 500"
+            );
+        } else {
+            this.puntadas = puntadas;
+        }
     }
 
     public String getHilo() {
@@ -31,7 +38,13 @@ public final class OrdenTextilBordado extends OrdenTextil {
     }
 
     public void setHilo(String hilo) {
-        this.hilo = hilo;
+        if (hilo == null || (!hilo.equalsIgnoreCase("Normal") && !hilo.equalsIgnoreCase("Especial"))) {
+            throw new IllegalArgumentException(
+                    "El hilo debe ser Normal o Especial"
+            );
+        } else {
+            this.hilo = hilo;
+        }
     }
 
 
@@ -44,7 +57,7 @@ public final class OrdenTextilBordado extends OrdenTextil {
     @Override
     public double calcularValor() {
         int costoHilo = hilo.equals("especial") ? 150 : 50;
-        return getPuntadas() * puntadas * costoHilo;
+        return getCantidadPrendas() * getPuntadas() * costoHilo;
     }
 
 }
