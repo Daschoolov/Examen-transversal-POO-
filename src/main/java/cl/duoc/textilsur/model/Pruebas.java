@@ -61,5 +61,16 @@ public class Pruebas {
 
         System.out.println("Valor del segundo estampado: $" + estampado2.calcularValor());
         System.out.println(estampado2.obtenerResumen());
+
+
+        Cliente cliente1 = new Cliente(
+                "ENT-0001",
+                "Juan Perez",
+                "juan@gmail.com"
+        );
+
+        System.out.println("\nDatos del cliente:");
+        System.out.println(cliente1.obtenerResumen());
     }
+
 }
