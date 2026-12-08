@@ -28,10 +28,38 @@ public class Pruebas {
         System.out.println(bordado.obtenerResumen());
         System.out.println("Valor de la primera prenda: $" + bordado.calcularValor());
 
+
+
         System.out.println(bordado2.obtenerResumen());
         System.out.println("Valor de la segunda prenda: $" + bordado2.calcularValor());
 
 
 
+        OrdenTextilEstampado estampado1 = new OrdenTextilEstampado(
+                "TEX-0003",
+                "Poleras con estampado frontal",
+                10,
+                "Pendiente",
+                "ENT-0003",
+                "Pequeño",
+                "Mate"
+        );
+
+        System.out.println("\nValor del primer estampado: $" + estampado1.calcularValor());
+        System.out.println(estampado1.obtenerResumen());
+
+
+        OrdenTextilEstampado estampado2 = new OrdenTextilEstampado(
+                "TEX-0004",
+                "Polerones con estampado brillante",
+                15,
+                "Pendiente",
+                "ENT-0004",
+                "Grande",
+                "Brillante"
+        );
+
+        System.out.println("Valor del segundo estampado: $" + estampado2.calcularValor());
+        System.out.println(estampado2.obtenerResumen());
     }
 }
