@@ -36,14 +36,15 @@ public final class OrdenTextilBordado extends OrdenTextil {
 
 
     @Override
+    public String obtenerResumen() {
+        return "Bordado " + getCodigo() + " - " + getPuntadas()
+                + "Centenas, hilo " + getHilo();
+    }
+
+    @Override
     public double calcularValor() {
         int costoHilo = hilo.equals("especial") ? 150 : 50;
         return getPuntadas() * puntadas * costoHilo;
     }
 
-    @Override
-    public String obtenerResumen() {
-        return "Bordado " + getCodigo() + " - " + getPuntadas()
-                + "Centenas, hilo " + getHilo();
-    }
 }

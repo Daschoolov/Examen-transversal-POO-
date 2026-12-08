@@ -8,11 +8,11 @@ public abstract class OrdenTextil implements Resumible {
     public String referenciaCliente;
 
     public OrdenTextil(String codigo, String descripcion, int cantidadPrendas, String estado, String referenciaCliente) {
-        this.codigo = codigo;
-        this.descripcion = descripcion;
-        this.cantidadPrendas = cantidadPrendas;
-        this.estado = estado;
-        this.referenciaCliente = referenciaCliente;
+        setCodigo(codigo);
+        setDescripcion(descripcion);
+        setCantidadPrendas(cantidadPrendas);
+        this.estado = "Pendiente";
+        setReferenciaCliente(referenciaCliente);
     }
 
     public OrdenTextil() {this("NO INFO", "NO DESC", 0, "NO STATUS", "NO REFERENCE");
@@ -23,6 +23,13 @@ public abstract class OrdenTextil implements Resumible {
     }
 
     public void setCodigo(String codigo) {
+
+        if (codigo == null || !codigo.matches("TEX-\\d{4}")) {
+            throw new IllegalArgumentException(
+                    "El código debe tener el formato TEX-0000."
+            );
+        }
+
         this.codigo = codigo;
     }
 
@@ -31,7 +38,14 @@ public abstract class OrdenTextil implements Resumible {
     }
 
     public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
+
+        if (descripcion == null || descripcion.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "La descripción de la orden es obligatoria."
+            );
+        }
+
+        this.descripcion = descripcion.trim();
     }
 
     public int getCantidadPrendas() {
@@ -39,6 +53,13 @@ public abstract class OrdenTextil implements Resumible {
     }
 
     public void setCantidadPrendas(int cantidadPrendas) {
+
+        if (cantidadPrendas < 1 || cantidadPrendas > 100) {
+            throw new IllegalArgumentException(
+                    "La cantidad de prendas debe estar entre 1 y 100."
+            );
+        }
+
         this.cantidadPrendas = cantidadPrendas;
     }
 
@@ -55,12 +76,22 @@ public abstract class OrdenTextil implements Resumible {
     }
 
     public void setReferenciaCliente(String referenciaCliente) {
-        this.referenciaCliente = referenciaCliente;
+
+        if (referenciaCliente == null || referenciaCliente.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "La orden debe tener un cliente asociado."
+            );
+        }
+
+        this.referenciaCliente = referenciaCliente.trim();
     }
 
     @Override
     public String obtenerResumen() {
-        return "";
+        return "Orden " + getCodigo()
+                + " - Descripcion: " + getDescripcion()
+                + " - Cantidad: " + getCantidadPrendas()
+                + " - Estado: " + getEstado();
     }
 
     public abstract double calcularValor();
