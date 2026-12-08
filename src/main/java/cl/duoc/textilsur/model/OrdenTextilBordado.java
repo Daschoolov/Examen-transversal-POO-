@@ -7,8 +7,8 @@ public final class OrdenTextilBordado extends OrdenTextil {
 
     public OrdenTextilBordado(String codigo, String descripcion, int cantidadPrendas, String estado, String referenciaCliente, int puntadas, String hilo) {
         super(codigo, descripcion, cantidadPrendas, estado, referenciaCliente);
-        this.puntadas = puntadas;
-        this.hilo = hilo;
+        setPuntadas(puntadas);
+        setHilo(hilo);
     }
 
     public OrdenTextilBordado() {
@@ -23,6 +23,11 @@ public final class OrdenTextilBordado extends OrdenTextil {
     }
 
     public void setPuntadas(int puntadas) {
+        if (puntadas < 1 || puntadas > 500) {
+            throw new IllegalArgumentException(
+                    "Las puntadas deben estar entre 1 y 500."
+            );
+        }
         this.puntadas = puntadas;
     }
 
@@ -31,6 +36,15 @@ public final class OrdenTextilBordado extends OrdenTextil {
     }
 
     public void setHilo(String hilo) {
+        if (hilo == null ||
+                (!hilo.equalsIgnoreCase("Normal") &&
+                        !hilo.equalsIgnoreCase("Especial"))) {
+
+            throw new IllegalArgumentException(
+                    "El hilo debe ser Normal o Especial."
+            );
+        }
+
         this.hilo = hilo;
     }
 
@@ -38,13 +52,13 @@ public final class OrdenTextilBordado extends OrdenTextil {
     @Override
     public String obtenerResumen() {
         return "Bordado " + getCodigo() + " - " + getPuntadas()
-                + "Centenas, hilo " + getHilo();
+                + " centenas, hilo " + getHilo();
     }
 
     @Override
     public double calcularValor() {
-        int costoHilo = hilo.equals("especial") ? 150 : 50;
-        return getPuntadas() * puntadas * costoHilo;
+        int costoHilo = hilo.equalsIgnoreCase("Especial") ? 150 : 50;
+        return getCantidadPrendas() * getPuntadas() * costoHilo;
     }
 
 }
