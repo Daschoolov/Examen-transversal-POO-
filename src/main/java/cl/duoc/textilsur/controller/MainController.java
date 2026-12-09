@@ -174,12 +174,40 @@ public class MainController {
         if (cliente.isBlank()) {
             throw new IllegalArgumentException("Ingrese el código del cliente (por ejemplo, ENT-0001).");
         }
-        if (textilSurRepository.obtenerClientes(cliente) == null) {
-            throw new IllegalArgumentException("No existe un cliente con el código " + cliente + ". Verifique el código e inténtelo nuevamente.");
-        }
         if (tipo == null) {
             throw new IllegalArgumentException("Seleccione el tipo de trabajo.");
         }
+
+        if (textilSurRepository.obtenerClientes(cliente) == null) {
+            // 1. Pedir Nombre
+            TextInputDialog dialogNombre = new TextInputDialog();
+            dialogNombre.setTitle("Registrar Nuevo Cliente");
+            dialogNombre.setHeaderText("El cliente " + cliente + " no existe en la base de datos.");
+            dialogNombre.setContentText("Por favor, ingrese el nombre del cliente:");
+            String nombre = dialogNombre.showAndWait().orElse("").trim();
+
+            if (nombre.isEmpty()) {
+                throw new IllegalArgumentException("Registro cancelado. Debe ingresar un nombre para el nuevo cliente.");
+            }
+
+            TextInputDialog dialogCorreo = new TextInputDialog();
+            dialogCorreo.setTitle("Registrar Nuevo Cliente");
+            dialogCorreo.setHeaderText("Ingrese el correo electrónico para " + nombre + ":");
+            dialogCorreo.setContentText("Correo:");
+            String correo = dialogCorreo.showAndWait().orElse("").trim();
+
+            if (correo.isEmpty()) {
+                throw new IllegalArgumentException("Registro cancelado. Debe ingresar un correo para el nuevo cliente.");
+            }
+
+            try {
+                Cliente nuevoCliente = new Cliente(cliente, nombre, correo);
+                textilSurRepository.registrarCliente(nuevoCliente);
+            } catch (IllegalArgumentException ex) {
+                throw new IllegalArgumentException("Error al registrar cliente: " + ex.getMessage());
+            }
+        }
+        // =====================================================================
 
         if ("Bordado".equals(tipo)) {
             int puntadas = convertirEntero(txtPuntadas.getText(), "Las puntadas");

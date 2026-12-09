@@ -11,7 +11,7 @@ public abstract class OrdenTextil implements Resumible {
         setCodigo(codigo);
         setDescripcion(descripcion);
         setCantidadPrendas(cantidadPrendas);
-        this.estado = "Pendiente";
+        setEstado(estado);
         setReferenciaCliente(referenciaCliente);
     }
 

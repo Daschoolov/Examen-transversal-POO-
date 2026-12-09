@@ -14,12 +14,12 @@ public class Launcher extends Application {
         FXMLLoader fxmloader = new FXMLLoader(Launcher.class.getResource("/cl/duoc/textilsur/views/main-view.fxml"));
 
         Scene scene = new Scene(fxmloader.load(), 1240, 760);
+        scene.getStylesheets().add(getClass().getResource("/cl/duoc/textilsur/styles/styles.css").toExternalForm());
         primaryStage.setTitle("TextilSur - Gestión de solicitudes");
         primaryStage.setScene(scene);
         primaryStage.show();
 
     }
-
     public static void main(String[] args) {
         launch();
     }
