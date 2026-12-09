@@ -26,12 +26,12 @@ public class Pruebas {
 
 
         System.out.println(bordado.obtenerResumen());
-        System.out.println("Valor de la primera prenda: $" + bordado.calcularValor());
+        System.out.println("Valor del primer bordado: $" + bordado.calcularValor());
 
 
 
         System.out.println(bordado2.obtenerResumen());
-        System.out.println("Valor de la segunda prenda: $" + bordado2.calcularValor());
+        System.out.println("Valor del segundo bordado: $" + bordado2.calcularValor());
 
 
 
@@ -45,9 +45,6 @@ public class Pruebas {
                 "Mate"
         );
 
-        System.out.println("\nValor del primer estampado: $" + estampado1.calcularValor());
-        System.out.println(estampado1.obtenerResumen());
-
 
         OrdenTextilEstampado estampado2 = new OrdenTextilEstampado(
                 "TEX-0004",
@@ -59,9 +56,14 @@ public class Pruebas {
                 "Brillante"
         );
 
-        System.out.println("Valor del segundo estampado: $" + estampado2.calcularValor());
-        System.out.println(estampado2.obtenerResumen());
 
+        System.out.println(estampado1.obtenerResumen());
+        System.out.println("\nValor del primer estampado: $" + estampado1.calcularValor());
+
+
+
+        System.out.println(estampado2.obtenerResumen());
+        System.out.println("Valor del segundo estampado: $" + estampado2.calcularValor());
 
         Cliente cliente1 = new Cliente(
                 "ENT-0001",
