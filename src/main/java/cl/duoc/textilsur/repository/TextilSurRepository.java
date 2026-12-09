@@ -20,14 +20,14 @@ public class TextilSurRepository {
 
 
     public void registrarOrdenTextil(OrdenTextil o) {
-        if (o instanceof OrdenTextil) {
+        if (o instanceof OrdenTextilBordado) {
             int activos = ordenTextilDAO.contadorActivosTipo("BORDADO");
-            if (activos > 10) {
+            if (activos >= 10) {
                 throw new IllegalStateException("Límite de 10 solicitudes de Bordado activas");
             }
         } else if (o instanceof OrdenTextilEstampado) {
             int activos = ordenTextilDAO.contadorActivosTipo("ESTAMPADO");
-            if (activos > 8) {
+            if (activos >= 8) {
                 throw new IllegalStateException("Límite de 8 solicitudes de Estampado activas");
             }
         }
