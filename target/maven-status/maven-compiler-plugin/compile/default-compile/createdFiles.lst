@@ -1,8 +1,12 @@
-cl\duoc\textilsur\Launcher.class
+cl\duoc\textilsur\dao\ClienteDAOMySQL.class
 cl\duoc\textilsur\model\OrdenTextilEstampado.class
 cl\duoc\textilsur\model\Pruebas.class
-cl\duoc\textilsur\model\Cliente.class
 cl\duoc\textilsur\model\OrdenTextilBordado.class
-cl\duoc\textilsur\model\Resumible.class
 cl\duoc\textilsur\controller\MainController.class
+cl\duoc\textilsur\dao\OrdenTextilDAO.class
+cl\duoc\textilsur\dao\OrdenTextilDAOMySQL.class
+cl\duoc\textilsur\Launcher.class
+cl\duoc\textilsur\dao\ClienteDAO.class
+cl\duoc\textilsur\model\Cliente.class
+cl\duoc\textilsur\model\Resumible.class
 cl\duoc\textilsur\model\OrdenTextil.class
