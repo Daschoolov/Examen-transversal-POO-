@@ -81,6 +81,7 @@ public class MainController {
         System.out.println("Abrir ventana de registro...");
     }
 
+    @FXML
     private void handleEditar() {
         OrdenTextil seleccion = tblOrdenes.getSelectionModel().getSelectedItem();
         if (seleccion == null) {

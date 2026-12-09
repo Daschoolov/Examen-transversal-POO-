@@ -5,10 +5,32 @@
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.textilsur.controller.MainController">
    <children>
-      <AnchorPane layoutX="-1.0" prefHeight="402.0" prefWidth="600.0">
+      <VBox layoutX="250.0" layoutY="100.0" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
          <children>
-            <Button layoutX="197.0" layoutY="70.0" mnemonicParsing="false" text="sirve" />
-            <CheckBox layoutX="60.0" layoutY="53.0" mnemonicParsing="false" text="hola" />
-         </children></AnchorPane>
+            <HBox prefHeight="51.0" prefWidth="580.0">
+               <children>
+                  <TextField fx:id="txtBuscar" prefHeight="26.0" prefWidth="135.0" text="Buscar por código:" />
+                  <Region prefHeight="50.0" prefWidth="188.0" HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblMontoTotal" alignment="BOTTOM_LEFT" prefHeight="18.0" prefWidth="136.0" text="Monto total: $0" />
+                  <Label fx:id="lblTotalOrdenes" alignment="BOTTOM_RIGHT" prefHeight="18.0" prefWidth="131.0" text="Total Solicitudes: 0:" />
+               </children>
+            </HBox>
+            <TableView fx:id="tblOrdenes" prefHeight="315.0" prefWidth="580.0">
+              <columns>
+                <TableColumn fx:id="colCodigo" prefWidth="105.19997882843018" text="Código" />
+                <TableColumn fx:id="colTipo" prefWidth="86.80001831054688" text="Tipo" />
+                  <TableColumn fx:id="colCliente" prefWidth="135.8000030517578" text="Cliente" />
+                  <TableColumn fx:id="colEstado" prefWidth="118.20001220703125" text="Estado" />
+                  <TableColumn fx:id="colValor" prefWidth="134.39999389648438" text="Valor" />
+              </columns>
+            </TableView>
+            <HBox prefHeight="46.0" prefWidth="580.0" VBox.vgrow="NEVER">
+               <children>
+                  <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#handleRegistrar" prefHeight="39.0" prefWidth="72.0" text="Registrar" />
+                  <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#handleEditar" prefHeight="51.0" prefWidth="81.0" text="Editar" />
+                  <Button fx:id="btnEliminar" alignment="CENTER" mnemonicParsing="false" onAction="#handleEliminar" prefHeight="56.0" prefWidth="79.0" text="Eliminar" />
+               </children>
+            </HBox>
+         </children></VBox>
    </children>
 </AnchorPane>

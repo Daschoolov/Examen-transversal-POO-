@@ -20,7 +20,7 @@
                 <TableColumn fx:id="colCodigo" prefWidth="105.19997882843018" text="Código" />
                 <TableColumn fx:id="colTipo" prefWidth="86.80001831054688" text="Tipo" />
                   <TableColumn fx:id="colCliente" prefWidth="135.8000030517578" text="Cliente" />
-                  <TableColumn fx:id="ColEstado" prefWidth="118.20001220703125" text="Estado" />
+                  <TableColumn fx:id="colEstado" prefWidth="118.20001220703125" text="Estado" />
                   <TableColumn fx:id="colValor" prefWidth="134.39999389648438" text="Valor" />
               </columns>
             </TableView>
