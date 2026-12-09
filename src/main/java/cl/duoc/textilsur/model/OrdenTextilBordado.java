@@ -56,7 +56,7 @@ public final class OrdenTextilBordado extends OrdenTextil {
 
     @Override
     public double calcularValor() {
-        int costoHilo = hilo.equals("especial") ? 150 : 50;
+        int costoHilo = hilo.equalsIgnoreCase("Especial") ? 150 : 50;
         return getCantidadPrendas() * getPuntadas() * costoHilo;
     }
 
