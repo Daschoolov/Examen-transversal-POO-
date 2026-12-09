@@ -13,7 +13,7 @@ public class Launcher extends Application {
     public void start(Stage primaryStage) throws IOException {
         FXMLLoader fxmloader = new FXMLLoader(Launcher.class.getResource("/cl/duoc/textilsur/views/main-view.fxml"));
 
-        Scene scene = new Scene(fxmloader.load(), 800, 600);
+        Scene scene = new Scene(fxmloader.load(), 1240, 760);
         primaryStage.setTitle("TextilSur - Gestión de solicitudes");
         primaryStage.setScene(scene);
         primaryStage.show();
